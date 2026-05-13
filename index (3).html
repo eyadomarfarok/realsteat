@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبراج سيتي ستار | تشطيب فندقي فاخر</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for Interactivity -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #b8860b;
+            --black: #121212;
+            --gray: #1e1e1e;
+            --white: #ffffff;
+            --soft-white: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--soft-white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('1000294655.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: var(--gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .cta-btn {
+            padding: 15px 40px;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.4s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-btn:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Section Styling */
+        section { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; position: relative; padding-bottom: 15px; }
+        .section-title h2::after {
+            content: ''; width: 80px; height: 4px; background: var(--gold);
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Interactive Price Cards */
+        .price-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background: var(--black);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .price-card:hover { border-color: var(--gold); }
+        .price-card.featured { border: 2px solid var(--gold); background: #1a1a1a; }
+        
+        .price-card h3 { color: var(--gold); font-size: 1.8rem; margin-bottom: 15px; }
+        .price-card .price { font-size: 2.2rem; font-weight: 900; display: block; margin: 20px 0; }
+
+        /* Floating Contact Buttons - UPDATED & WORKING */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .float-btn.whatsapp { background-color: #25d366; }
+        .float-btn.phone { background-color: #007bff; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Image Display */
+        .image-showcase {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            margin: 40px 0;
+            overflow: hidden;
+        }
+
+        .image-showcase img {
+            width: 100%;
+            display: block;
+            transition: 0.5s;
+        }
+
+        .image-showcase:hover img { transform: scale(1.02); }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1 class="animate__animated animate__fadeInDown">سيتي ستار - حياة الفنادق بـ 6 أكتوبر</h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s">وحدة ألترا لوكس، أول استخدام، واجهة بحري بالكامل، استلام فوري من المالك مباشرة.</p>
+        <a href="#payment" class="cta-btn animate__animated animate__zoomIn animate__delay-2s">عرض أنظمة السداد</a>
+    </header>
+
+    <!-- Main Image -->
+    <section class="container">
+        <div class="image-showcase">
+            <img src="IMG-20260513-WA0002.jpg" alt="وحدة سيتي ستار العقارية">
+        </div>
+    </section>
+
+    <!-- Quick Specs -->
+    <section id="specs">
+        <div class="container">
+            <div class="section-title">
+                <h2>مواصفات الوحدة</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-ruler-combined"></i>
+                    <h3>المساحة</h3>
+                    <p>130 م² (شبه صافي) <br> تعادل 160 م² في المشاريع الأخرى</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>الغرف</h3>
+                    <p>غرفة ماستر فندقية + غرفة ثانية مستقلة + ريسبشن واسع (3 قطع)</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>التشطيب</h3>
+                    <p>ألترا لوكس فندقي، جبسون بورد كامل، أطقم جروهي عالمية</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>الخدمات</h3>
+                    <p>4 أسانسيرات، أمن 24 ساعة، جراج خاص، إنذار حريق مركزي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section id="payment" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>أنظمة سداد مرنة</h2>
+            </div>
+            <div class="price-wrapper">
+                <!-- System 1 -->
+                <div class="price-card">
+                    <h3>كاش (أفضل سعر)</h3>
+                    <span class="price">4,150,000 ج.م</span>
+                    <ul style="list-style: none; line-height: 2;">
+                        <li><i class="fas fa-check color-gold"></i> نقل ملكية فوراً</li>
+                        <li><i class="fas fa-check color-gold"></i> بدون عمولات</li>
+                        <li><i class="fas fa-check color-gold"></i> استلام مفتاح الوحدة</li>
+                    </ul>
+                </div>
+                <!-- System 2 -->
+                <div class="price-card featured">
+                    <h3>تقسيط مباشر</h3>
+                    <p>مقدم يبدأ من</p>
+                    <span class="price">1,472,500 ج.م</span>
+                    <p>تقسيط حتى 7 سنوات بموافقة فورية وبدون إجراءات بنكية.</p>
+                </div>
+                <!-- System 3 -->
+                <div class="price-card">
+                    <h3>تمويل عقاري</h3>
+                    <p>مقدم يبدأ من</p>
+                    <span class="price">830,000 ج.م</span>
+                    <p>مدة تقسيط تصل إلى 15 سنة حسب دخل المشتري.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section>
+        <div class="container" style="text-align: center;">
+            <div class="section-title">
+                <h2>الموقع الاستراتيجي</h2>
+            </div>
+            <p style="font-size: 1.2rem; color: #555;">المحور المركزي مباشرة (محور المونوريل) - فوق بنك الإمارات دبي وكنتاكي - بجوار مستشفى كليوباترا وميدان الحصري.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 style="color: var(--gold);">تواصل مع المالك مباشرة</h2>
+            <p style="margin: 15px 0;">أ/ عمرو الشاعر</p>
+            <p>لا تفوت فرصة الاستثمار في أرقى أبراج 6 أكتوبر</p>
+            <div style="margin-top: 30px;">
+                <a href="tel:+201044970444" style="color: var(--gold); text-decoration: none; font-size: 1.5rem;">+201044970444</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Buttons -->
+    <div class="floating-contact">
+        <!-- WhatsApp Link -->
+        <a href="https://wa.me/201044970444?text=+مهتم+بوحدة+سيتي+ستار+الفندقية" class="float-btn whatsapp" target="_blank" title="تواصل عبر واتساب">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <!-- Phone Link -->
+        <a href="tel:+201044970444" class="float-btn phone" title="اتصل بنا">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <!-- Scroll Interaction Script -->
+    <script>
+        // تفعيل الأنيميشن عند التمرير
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .price-card').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
